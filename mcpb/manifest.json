@@ -1,0 +1,138 @@
+{
+  "manifest_version": "0.3",
+  "name": "ogringo-obs-control",
+  "display_name": "O GRINGO Control for OBS Studio",
+  "version": "0.2.1",
+  "description": "Let Claude set up and run OBS Studio: scenes, sources, canvas and output settings, Twitch/YouTube destination, audio, recording and screenshots.",
+  "long_description": "Connects Claude to OBS Studio through OBS's built-in WebSocket server (OBS 28 or newer). Claude can build scenes from your files, place and hide sources, set canvas size and frame rate, change OBS settings, point OBS at Twitch, YouTube or a custom RTMP server, adjust audio, record, and take screenshots to check its own work. Safety: Claude never sees or enters your stream key, and only goes live when you explicitly say so.\n\nOne-time setup in OBS: Tools > WebSocket Server Settings > Enable WebSocket server.\n\nUnofficial: not made or endorsed by the OBS Project.",
+  "author": {
+    "name": "O GRINGO"
+  },
+  "license": "MIT",
+  "keywords": [
+    "obs",
+    "streaming",
+    "twitch",
+    "youtube",
+    "scenes",
+    "recording"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "OBS_HOST": "${user_config.host}",
+        "OBS_PORT": "${user_config.port}",
+        "OBS_PASSWORD": "${user_config.password}"
+      }
+    }
+  },
+  "user_config": {
+    "host": {
+      "type": "string",
+      "title": "OBS address",
+      "description": "Where OBS is running. Leave as 127.0.0.1 if OBS is on this computer.",
+      "default": "127.0.0.1",
+      "required": false
+    },
+    "port": {
+      "type": "number",
+      "title": "WebSocket port",
+      "description": "Shown in OBS under Tools > WebSocket Server Settings. Default is 4455.",
+      "default": 4455,
+      "required": false
+    },
+    "password": {
+      "type": "string",
+      "title": "WebSocket password",
+      "description": "Only needed if you turned on authentication in OBS. Leave empty otherwise.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "obs_status",
+      "description": "Overview of OBS and what it is doing"
+    },
+    {
+      "name": "obs_list_requests",
+      "description": "List everything this OBS can do"
+    },
+    {
+      "name": "obs_request",
+      "description": "Send any OBS request (going live and stream keys are blocked)"
+    },
+    {
+      "name": "obs_scenes",
+      "description": "List scenes and their sources"
+    },
+    {
+      "name": "obs_set_scene",
+      "description": "Switch the live scene"
+    },
+    {
+      "name": "obs_manage_scene",
+      "description": "Create, rename or delete a scene"
+    },
+    {
+      "name": "obs_add_source",
+      "description": "Add an image, video, browser, text or color source"
+    },
+    {
+      "name": "obs_place_source",
+      "description": "Position or resize a source"
+    },
+    {
+      "name": "obs_set_visible",
+      "description": "Show or hide a source"
+    },
+    {
+      "name": "obs_remove_source",
+      "description": "Delete a source"
+    },
+    {
+      "name": "obs_audio",
+      "description": "Mute or set volume"
+    },
+    {
+      "name": "obs_screenshot",
+      "description": "Look at a scene or source"
+    },
+    {
+      "name": "obs_record",
+      "description": "Start, stop or pause recording"
+    },
+    {
+      "name": "obs_stream",
+      "description": "Check, start or stop the stream (start needs your confirmation)"
+    },
+    {
+      "name": "obs_set_video",
+      "description": "Canvas size and frame rate"
+    },
+    {
+      "name": "obs_profile_setting",
+      "description": "Read or change an OBS setting"
+    },
+    {
+      "name": "obs_set_stream_service",
+      "description": "Choose Twitch, YouTube or a custom server (never the key)"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ogringo",
+  "owner": { "name": "O GRINGO" },
+  "description": "Streaming tools for Claude by O GRINGO.",
+  "plugins": [
+    { "name": "ogringo-obs-control", "source": "./", "description": "Set up and run OBS Studio by chatting with Claude. Unofficial." }
+  ]
+}

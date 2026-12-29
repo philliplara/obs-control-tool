@@ -1,0 +1,16 @@
+{
+  "name": "ogringo-obs-control",
+  "displayName": "O GRINGO Control for OBS Studio",
+  "version": "0.2.1",
+  "description": "Set up and run OBS Studio by chatting: scenes, sources, video and bitrate settings, Twitch/YouTube destination, audio, recording and screenshots. Never handles stream keys. Unofficial.",
+  "author": { "name": "O GRINGO" },
+  "homepage": "https://github.com/philliplara/obs-control-tool",
+  "repository": "https://github.com/philliplara/obs-control-tool",
+  "license": "MIT",
+  "keywords": ["obs", "streaming", "twitch", "youtube", "scenes", "recording"],
+  "userConfig": {
+    "host": { "type": "string", "title": "OBS address", "description": "Where OBS is running. Leave as 127.0.0.1 if OBS is on this computer.", "default": "127.0.0.1" },
+    "port": { "type": "number", "title": "WebSocket port", "description": "Shown in OBS under Tools > WebSocket Server Settings. Default is 4455.", "default": 4455 },
+    "password": { "type": "string", "title": "WebSocket password", "description": "Only needed if you turned on authentication in OBS. Leave empty otherwise. This is not your stream key.", "sensitive": true, "default": "" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "obs": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.js"],
+      "env": {
+        "CLAUDE_PLUGIN_OPTION_HOST": "${user_config.host}",
+        "CLAUDE_PLUGIN_OPTION_PORT": "${user_config.port}",
+        "CLAUDE_PLUGIN_OPTION_PASSWORD": "${user_config.password}"
+      }
+    }
+  }
+}
